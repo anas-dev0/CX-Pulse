@@ -1,0 +1,14 @@
+# demo mode (CXP_DEMO=1): synthetic results
+t1_churn:
+  label: "Churn risk, October (T1)"
+  scores: cache/demo/results/t1_sub_demo*.csv
+  calibration_oof: cache/demo/results/t1_oof_demo.parquet
+  calibration_labels: cache/demo/results/t1_train_demo.parquet
+t2_typology:
+  label: "Contact reason (T2)"
+  submission: cache/demo/results/t2_sub_demo*.csv
+  labels: cache/demo/results/t2_labels_demo.csv
+t3_qoe:
+  label: "Experience score (T3)"
+  customers: cache/demo/results/t3_customers_demo*.parquet
+  formula_note: "Demo formula"

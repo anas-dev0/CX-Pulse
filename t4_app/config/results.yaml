@@ -1,0 +1,23 @@
+# CX Pulse: where the app reads each challenge's results.
+# Paths may be globs: the NEWEST matching file (by modification time) is used.
+# The server checks these files every 15 s and reloads the layer when a file is added or changed,
+# so dropping a better submission into a folder updates the app with no restart.
+# Optional entries can be removed or left pointing at nothing: the app then hides that part.
+
+t1_churn:
+  label: "Churn risk, October (T1)"
+  scores: /home/ubuntu/t1_churn/out/sub_*_ens.csv          # msisdn,score  (higher = riskier, -1 = not in risk set)
+  calibration_oof: /home/ubuntu/t1_churn/out/oof_xgb_v*.parquet   # optional: msisdn,oof  -> rank-to-probability calibration
+  calibration_labels: cache/base/t1_train.parquet           # msisdn,ligne_pdt,churn_oct
+
+t2_typology:
+  label: "Contact reason (T2)"
+  submission: /home/ubuntu/t2_typology/submissions/submission_t2_v9_bagged.csv   # contact_id,typologie (final selection, public 0.4053; use submission_t2_v*.csv for "newest")
+  contacts: /home/ubuntu/t2_typology/data/t2/test.csv                       # contact_id -> msisdn, date
+  next_contact: /home/ubuntu/t2_typology/outputs/next_contact_customers.parquet  # optional: per-customer reason forecast
+  labels: /home/ubuntu/t2_typology/data/t2/typologies.csv                   # code -> label
+
+t3_qoe:
+  label: "Experience score (T3)"
+  customers: /home/ubuntu/t3_qoe/out/handover/t3_scores_customer.parquet
+  formula_note: "T3 v30c: line state (stay rate Jul-Oct) + 1.5 x SmartCare voice QoE (26/11-09/12) - 0.5 x past churns + 0.5 x usage trend (Oct vs Jul-Sep) - 1 if never called; score = 100/(1+e^-L). Hand-set weights, no model. Inactive lines = non evalue."

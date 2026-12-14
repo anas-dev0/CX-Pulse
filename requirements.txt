@@ -1,0 +1,16 @@
+# Versions used on the team workspace (Python 3.12). torch: install the CUDA build matching the GPU driver.
+numpy==2.2.6
+pandas==2.2.3
+pyarrow==20.0.0
+duckdb==1.4.1
+scipy==1.18.1
+scikit-learn==1.7.0
+lightgbm==4.7.0
+xgboost==3.4.1
+catboost==1.2.10
+torch==2.8.0
+# web app backend (t4_app/backend/requirements.txt has the same, with ranges)
+fastapi==0.168.0
+uvicorn[standard]==0.56.0
+PyYAML==6.0.4
+boto3==1.40.45

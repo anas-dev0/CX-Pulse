@@ -1,0 +1,25 @@
+# Hackathon data rules: no data of any kind in this repository
+*.csv
+*.csv.gz
+*.gz
+*.parquet
+*.npy
+*.npz
+*.pkl
+*.xlsx
+*.log
+data/
+outputs/
+out/
+submissions/
+cache/
+exports/
+demo_exports/
+# environments, builds, secrets
+.venv/
+__pycache__/
+node_modules/
+frontend/dist/
+catboost_info/
+config/agent.env
+.env

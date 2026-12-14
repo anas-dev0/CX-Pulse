@@ -1,0 +1,8 @@
+# Copy to config/value.yaml to change the defaults of the value-at-risk panel and campaigns (keys left out keep the default).
+horizon_months: 6            # months of revenue a kept customer is worth
+save_rate: 0.10              # share of would-be churners a retention call keeps. ASSUMPTION until a campaign measures it
+contact_cost: null           # cost of one call, same unit as revenue; null = net value is not shown
+maxbox_monthly_value: null   # monthly revenue of a Maxbox customer: NOT in the BSS (all monetary fields are 0), enter Orange's price
+degraded_below: 90.0         # a site is "degraded" below this QoS (the spec's 65 action threshold is reached by no site today)
+high_risk_pct: 0.90          # "high-risk" = top 10 % churn probability
+outcomes: null               # glob of the outcome CSVs (msisdn,churned); default data/outcomes/outcomes_*.csv

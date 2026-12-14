@@ -1,0 +1,14 @@
+cache/
+frontend/node_modules/
+frontend/dist/
+config/agent.env
+__pycache__/
+data/
+exports/
+demo_exports/
+
+# data and logs never go in git (hackathon data rules)
+*.parquet
+*.csv
+*.csv.gz
+*.log
